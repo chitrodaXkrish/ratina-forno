@@ -10,8 +10,8 @@ import {
   Send,
   X,
 } from 'lucide-react'
-import { useMemo, useState, type FormEvent, type ReactNode } from 'react'
-import { Link, NavLink, Route, Routes } from 'react-router-dom'
+import { useLayoutEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react'
+import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { menuCategories, menuItems, type MenuCategory, type MenuDietary } from './data/menu'
 
 const logoUrl = '/LOGO.svg'
@@ -62,6 +62,16 @@ function Reveal({ children, delay = 0 }: { children: ReactNode; delay?: number }
 
 function AppLayout() {
   const [mobileOpen, setMobileOpen] = useState(false)
+  const location = useLocation()
+
+  useLayoutEffect(() => {
+    if (location.hash) {
+      document.querySelector(location.hash)?.scrollIntoView()
+      return
+    }
+
+    window.scrollTo(0, 0)
+  }, [location.pathname, location.search, location.hash])
 
   return (
     <div className="min-h-screen bg-warmIvory text-charcoal">
