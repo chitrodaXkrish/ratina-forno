@@ -129,6 +129,12 @@ img {
 .campaign-card p { margin-top:10px; display:flex; align-items:center; gap:5px; font-size:10px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
 .card-index { position:absolute; top:16px; left:16px; padding:8px 10px; background:#1D5BA8; }
 
+@media (min-width: 701px) and (max-width: 900px) {
+  .campaign-menu-heading { align-items:flex-start; flex-direction:column; }
+  .campaign-menu-heading h2 { font-size:clamp(38px,6vw,54px); }
+  .campaign-cards { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+
 @media (max-width:700px) {
   .home-campaign { padding:0; }
   .campaign-shell { padding:0; }
@@ -138,7 +144,7 @@ img {
   .campaign-topline { inset:14px 14px auto; font-size:8px; letter-spacing:.09em; }
   .campaign-topline span:last-child { max-width:115px; text-align:right; }
   .campaign-copy { left:7%; top:20%; }
-  .campaign-copy h1 { font-size:clamp(42px,12.5vw,78px); line-height:1.08; }
+  .campaign-copy h1 { font-size:clamp(38px,12.5vw,78px); line-height:1.08; }
   .campaign-copy>p { max-width:210px; font-size:9px; letter-spacing:.14em; }
   .campaign-subtitle { margin-left:2%; font-size:30px; }
   .campaign-order { margin:25px 0 0 2%; padding:13px 16px; font-size:9px; }
@@ -154,4 +160,12 @@ img {
   .campaign-cards { grid-template-columns:1fr; gap:12px; }
   .campaign-card { min-height:390px; }
   .campaign-card h3 { font-size:39px; }
+}
+
+@media (max-width: 380px) {
+  .campaign-copy { left:5%; top:21%; }
+  .campaign-copy h1 { font-size:clamp(36px,11.5vw,44px); }
+  .campaign-subtitle { font-size:26px; }
+  .campaign-order { gap:8px; padding:12px 13px; font-size:8px; }
+  .campaign-caption { max-width:150px; font-size:10px; }
 }

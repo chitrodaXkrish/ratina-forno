@@ -231,7 +231,7 @@ function StoryPage() {
             <p className="font-sans text-xs font-semibold uppercase tracking-[0.3em] text-fornoBlue">
               Our story
             </p>
-            <h1 className="mt-4 font-display text-5xl leading-none text-charcoal sm:text-6xl lg:text-7xl">
+            <h1 className="mt-4 font-display text-4xl leading-[0.98] text-charcoal sm:text-6xl lg:text-7xl">
               Rooted in craft. Built for sharing.
             </h1>
           </div>
@@ -246,7 +246,7 @@ function StoryPage() {
                 <img
                   src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=80"
                   alt="European-style dishes and warm dining ambience"
-                  className="h-[560px] w-full rounded-[1.5rem] object-cover"
+                  className="h-[clamp(260px,70vw,560px)] w-full rounded-[1.5rem] object-cover"
                 />
               </div>
               <div className="space-y-6">
@@ -270,7 +270,7 @@ function StoryPage() {
                 <p className="font-sans text-xs font-semibold uppercase tracking-[0.3em] text-fornoBlue">
                   {index === 0 ? 'European inspiration' : 'Our purpose'}
                 </p>
-                <h2 className={`mt-3 font-display text-4xl leading-none sm:text-5xl ${index % 2 === 1 ? 'text-white' : 'text-charcoal'}`}>
+                <h2 className={`mt-3 font-display text-3xl leading-[1.02] sm:text-5xl ${index % 2 === 1 ? 'text-white' : 'text-charcoal'}`}>
                   {section.title}
                 </h2>
                 <p className={`mt-6 max-w-xl font-sans text-lg leading-relaxed ${index % 2 === 1 ? 'text-warmIvory/80' : 'text-charcoal/75'}`}>
@@ -282,7 +282,7 @@ function StoryPage() {
                   <img
                     src={section.image}
                     alt={section.title}
-                    className="h-[420px] w-full rounded-[1.5rem] object-cover"
+                    className="h-[clamp(240px,60vw,420px)] w-full rounded-[1.5rem] object-cover"
                   />
                 </div>
               </div>
@@ -336,20 +336,20 @@ function MenuPage() {
   )
 
   return (
-    <section className="section-shell py-16 lg:py-20">
+    <section className="section-shell py-12 sm:py-16 lg:py-20">
       <Reveal>
         <div className="max-w-3xl">
           <p className="font-sans text-xs font-semibold uppercase tracking-[0.3em] text-fornoBlue">
             Menu
           </p>
-          <h1 className="mt-4 font-display text-5xl leading-none text-charcoal sm:text-6xl">
+          <h1 className="mt-4 font-display text-4xl leading-[0.98] text-charcoal sm:text-6xl">
             Good dough. Good fire. Thoughtful plates.
           </h1>
         </div>
       </Reveal>
 
-      <div className="sticky top-20 z-40 mt-10 bg-warmIvory py-3">
-        <div className="flex flex-nowrap items-center gap-2">
+      <div className="sticky top-20 z-40 mt-8 bg-warmIvory py-3 sm:mt-10">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
           <div className="min-w-0 flex-1 overflow-x-auto">
             <div className="flex w-max flex-nowrap gap-1.5">
             {menuCategories.map((category) => (
@@ -464,13 +464,13 @@ function ContactPage() {
   }
 
   return (
-    <section className="section-shell py-16 lg:py-20">
+    <section className="section-shell py-12 sm:py-16 lg:py-20">
       <Reveal>
         <div className="mb-12 max-w-3xl">
           <p className="font-sans text-xs font-semibold uppercase tracking-[0.3em] text-fornoBlue">
             Contact
           </p>
-          <h1 className="mt-4 font-display text-5xl leading-none text-charcoal sm:text-6xl">
+          <h1 className="mt-4 font-display text-4xl leading-[0.98] text-charcoal sm:text-6xl">
             Tell us what you’re craving.
           </h1>
         </div>
@@ -529,7 +529,7 @@ function ContactPage() {
         </Reveal>
 
         <Reveal delay={0.08}>
-          <form onSubmit={handleSubmit} noValidate className="rounded-[2rem] border border-charcoal/10 bg-white p-8 shadow-[0_20px_70px_rgba(25,25,25,0.04)]">
+          <form onSubmit={handleSubmit} noValidate className="rounded-[1.5rem] border border-charcoal/10 bg-white p-5 shadow-[0_20px_70px_rgba(25,25,25,0.04)] sm:rounded-[2rem] sm:p-8">
             <div className="grid gap-6 sm:grid-cols-2">
               <div>
                 <label htmlFor="name" className="mb-2 block font-sans text-xs font-semibold uppercase tracking-[0.2em] text-charcoal/70">
