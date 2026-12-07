@@ -160,10 +160,10 @@
   .ks-opening-index { top: 53%; left: 9px; font-size: 7px; }
   .ks-opening-index i { height: 34px; }
   .ks-opening-copy .ks-kicker { max-width: 250px; margin-bottom: 24px; }
-  .ks-opening h1 { font-size: clamp(57px,15vw,92px); line-height: .81; }
+  .ks-opening h1 { font-size: clamp(44px,13.5vw,82px); line-height: .84; }
   .ks-opening-deck { max-width: 310px; margin: 22px 0 0; font-size: 15px; }
-  .ks-opening-bottom { right: 20px; bottom: 21px; left: 20px; font-size: 7px; letter-spacing: .12em; }
-  .ks-opening-bottom>span:last-child { display: none; }
+  .ks-opening-bottom { right: 20px; bottom: 21px; left: 20px; flex-wrap:wrap; row-gap:8px; font-size: 7px; letter-spacing: .1em; }
+  .ks-opening-bottom>span:last-child { margin-left:auto; }
   .ks-philosophy { display: block; min-height: auto; padding: 76px 22px 58px; }
   .ks-philosophy-ghost { right: -18%; bottom: 26%; font-size: 52vw; }
   .ks-philosophy-copy>.ks-kicker { margin-bottom: 19px; }
@@ -185,7 +185,7 @@
   .ks-ingredient-copy { min-height: 220px; padding: 21px 19px 23px; }
   .ks-ingredient-copy h3 { font-size: 34px; }
   .ks-ingredient-description { font-size: 13px; }
-  .ks-archive-foot { padding: 18px 22px 0; font-size: 7px; letter-spacing: .1em; }
+  .ks-archive-foot { flex-wrap:wrap; gap:8px 16px; padding: 18px 22px 0; font-size: 7px; letter-spacing: .1em; }
   .ks-sauce { display: flex; flex-direction: column; }
   .ks-sauce-image-wrap { min-height: 0; height: 68vw; max-height: 420px; }
   .ks-sauce-image-wrap img { object-position: 50% 55%; }
@@ -233,6 +233,25 @@
   .ks-finale-copy>p:not(.ks-kicker) { max-width: 330px; margin-top: 20px; font-size: 14px; }
   .ks-finale-copy>a { gap: 18px; margin-top: 24px; font-size: 8px; letter-spacing: .12em; }
   .ks-finale-logo { right: 22px; bottom: 20px; width: 48px; }
+}
+
+@media (max-width:380px) {
+  .ks-opening { padding-inline:18px; }
+  .ks-opening h1 { font-size:44px; }
+  .ks-opening-index { left:5px; font-size:6px; }
+  .ks-opening-bottom { right:16px; left:16px; font-size:6px; }
+  .ks-philosophy { padding-inline:18px; }
+  .ks-philosophy h2 { font-size:48px; }
+  .ks-archive-heading { padding-inline:18px; }
+  .ks-ingredient-track { padding-inline:18px; }
+  .ks-archive-foot { padding-inline:18px; }
+  .ks-craft-copy h2 { font-size:72px; }
+  .ks-chef { padding-inline:18px; }
+  .ks-chef-heading h2 { font-size:41px; }
+  .ks-beyond { padding-inline:18px; }
+  .ks-finale { padding-inline:18px; }
+  .ks-finale-top { right:16px; left:16px; font-size:6px; }
+  .ks-finale-copy h2 { font-size:54px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
