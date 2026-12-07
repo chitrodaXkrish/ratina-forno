@@ -396,13 +396,24 @@ function MenuPage() {
         {visibleItems.map((item, index) => (
           <Reveal key={item.id} delay={index * 0.05}>
             <article className="py-6 sm:py-7">
-              <div className="flex items-start justify-between gap-4">
-                <h3 className="font-display text-2xl leading-tight text-charcoal sm:text-3xl">{item.name}</h3>
-                <span className="shrink-0 pt-1 font-sans text-lg font-semibold uppercase tracking-[0.18em] text-fornoBlue">
-                  {item.price}
-                </span>
+              <div className="flex items-start gap-4 sm:gap-6">
+                {item.image && (
+                  <img
+                    src={item.image}
+                    alt={item.name}
+                    className="aspect-square w-24 shrink-0 rounded-lg object-cover sm:w-32"
+                  />
+                )}
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-start justify-between gap-4">
+                    <h3 className="font-display text-2xl leading-tight text-charcoal sm:text-3xl">{item.name}</h3>
+                    <span className="shrink-0 pt-1 font-sans text-lg font-semibold uppercase tracking-[0.18em] text-fornoBlue">
+                      {item.price}
+                    </span>
+                  </div>
+                  <p className="mt-2 font-sans text-base leading-relaxed text-charcoal/75">{item.description}</p>
+                </div>
               </div>
-              <p className="mt-2 font-sans text-base leading-relaxed text-charcoal/75">{item.description}</p>
             </article>
           </Reveal>
         ))}
