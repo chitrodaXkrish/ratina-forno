@@ -15,6 +15,7 @@ import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { menuCategories, menuItems, type MenuCategory, type MenuDietary } from './data/menu'
 
 const logoUrl = '/LOGO.svg'
+const orderUrl = 'https://zomato.onelink.me/xqzv/lt0u9mlw'
 
 const navItems = [
   { label: 'Home', to: '/' },
@@ -99,12 +100,12 @@ function AppLayout() {
           </nav>
 
           <div className="hidden items-center gap-3 lg:flex">
-            <Link
-              to="/contact"
+            <a
+              href={orderUrl}
               className="inline-flex items-center gap-2 rounded-full border border-[#1D5BA8] bg-[#1D5BA8] px-5 py-2.5 text-sm font-semibold uppercase tracking-[0.14em] text-[#fcf5e9] transition hover:bg-[#1D5BA8]"
             >
-              Order now
-            </Link>
+              Order now <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
           </div>
 
           <button
@@ -142,12 +143,12 @@ function AppLayout() {
                     {item.label}
                   </NavLink>
                 ))}
-                <Link
-                  to="/contact"
+                <a
+                  href={orderUrl}
                   className="inline-flex w-fit items-center gap-2 rounded-full bg-white px-5 py-3 font-sans text-xs font-semibold uppercase tracking-[0.16em] text-[#1D5BA8]"
                 >
-                  Order now
-                </Link>
+                  Order now <ArrowUpRight size={16} aria-hidden="true" />
+                </a>
               </div>
             </motion.div>
           )}
@@ -500,19 +501,19 @@ function ContactPage() {
             <div className="space-y-4 font-sans text-base text-warmIvory/80">
               <div className="flex items-start gap-3">
                 <MapPin size={18} className="mt-1 text-fornoBlue" />
-                <span>Address placeholder</span>
+                <span>Ratina Forno, 02, Shop 06, Ostwal Heights Building, Zone 3, Kanakia Road, Near Mira Road, Mumbai</span>
               </div>
               <div className="flex items-start gap-3">
                 <Clock3 size={18} className="mt-1 text-fornoBlue" />
-                <span>Opening hours placeholder</span>
+                <span>8AM to 1AM</span>
               </div>
               <div className="flex items-start gap-3">
                 <Phone size={18} className="mt-1 text-fornoBlue" />
-                <span>Phone placeholder</span>
+                <a href="tel:+919136927636">+919136927636</a>
               </div>
               <div className="flex items-start gap-3">
                 <Mail size={18} className="mt-1 text-fornoBlue" />
-                <span>Email placeholder</span>
+                <a href="mailto:thecrustandcompany@gmail.com">thecrustandcompany@gmail.com</a>
               </div>
             </div>
 
@@ -520,19 +521,36 @@ function ContactPage() {
               <p className="font-sans text-xs font-semibold uppercase tracking-[0.28em] text-warmIvory/75">
                 Map
               </p>
-              <div className="mt-4 flex h-52 items-center justify-center rounded-[1rem] border border-dashed border-white/20 bg-white/5 text-center font-sans text-sm uppercase tracking-[0.2em] text-warmIvory/70">
-                Google Maps embed placeholder
-              </div>
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d941.4109027873681!2d72.87645634319226!3d19.297858558603526!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7b13c26cb3e01%3A0x5f08ae1aa40bce95!2sRATINA%20FORNO%20_%20BY%20THE%20CRUST%20AND%20COMPANY!5e0!3m2!1sen!2sin!4v1796641138304!5m2!1sen!2sin"
+                title="Ratina Forno on Google Maps"
+                width="600"
+                height="450"
+                className="mt-4 h-52 w-full rounded-[1rem] border-0"
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="strict-origin-when-cross-origin"
+              />
+              <a
+                href="https://maps.apple.com/?ll=19.297858558603526,72.87645634319226&q=RATINA%20FORNO"
+                className="mt-3 inline-flex items-center gap-1 font-sans text-sm font-semibold text-warmIvory underline underline-offset-4 hover:text-white"
+              >
+                Open in Apple Maps <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
             </div>
 
             <div className="flex gap-4 text-warmIvory">
-              <a href="https://instagram.com" target="_blank" rel="noreferrer" className="rounded-full border border-white/15 p-3 transition hover:border-fornoBlue hover:text-fornoBlue" aria-label="Instagram">
-                <ArrowUpRight size={18} />
+              <a href="https://www.instagram.com/ratina_forno/" target="_blank" rel="noreferrer" className="rounded-full border border-white/15 p-3 transition hover:border-fornoBlue hover:text-fornoBlue" aria-label="Instagram">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.5" cy="6.5" r=".75" fill="currentColor" stroke="none" />
+                </svg>
               </a>
-              <a href="https://facebook.com" target="_blank" rel="noreferrer" className="rounded-full border border-white/15 p-3 transition hover:border-fornoBlue hover:text-fornoBlue" aria-label="Facebook">
-                <ArrowUpRight size={18} />
+              <a href="https://wa.me/919136927636" target="_blank" rel="noreferrer" className="rounded-full border border-white/15 p-3 transition hover:border-fornoBlue hover:text-fornoBlue" aria-label="WhatsApp">
+                <img src="/whatsapp.svg" alt="" width="18" height="18" />
               </a>
-              <a href="mailto:placeholder@domain.com" className="rounded-full border border-white/15 p-3 transition hover:border-fornoBlue hover:text-fornoBlue" aria-label="Email">
+              <a href="mailto:thecrustandcompany@gmail.com" className="rounded-full border border-white/15 p-3 transition hover:border-fornoBlue hover:text-fornoBlue" aria-label="Email">
                 <Mail size={18} />
               </a>
             </div>
@@ -657,9 +675,10 @@ function Footer() {
               Contact
             </p>
             <ul className="mt-4 space-y-3 font-sans text-sm text-charcoal/75">
-              <li>Address placeholder</li>
-              <li>Opening hours placeholder</li>
-              <li>Email placeholder</li>
+              <li>Ratina Forno, 02, Shop 06, Ostwal Heights Building, Zone 3, Kanakia Road, Near Mira Road, Mumbai</li>
+              <li>8AM to 1AM</li>
+              <li><a href="tel:+919136927636" className="hover:text-fornoBlue">+919136927636</a></li>
+              <li><a href="mailto:thecrustandcompany@gmail.com" className="hover:text-fornoBlue">thecrustandcompany@gmail.com</a></li>
             </ul>
           </div>
 
