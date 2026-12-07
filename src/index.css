@@ -720,3 +720,53 @@ footer>div:last-child { border-color:#1D5BA833; }
   .menu-page .menu-item-copy>p { font-size:12px; }
   .menu-page .menu-item.no-photo { padding:16px 0 !important; }
 }
+
+/* Contact page: a clear editorial heading, location panel and enquiry form. */
+.contact-page { width:min(100%,1600px); max-width:1600px; margin-inline:auto; padding:clamp(42px,6vw,88px) clamp(22px,6vw,96px) clamp(72px,9vw,124px); }
+.contact-page .contact-intro { margin-bottom:clamp(32px,4vw,58px); padding:0; border:0; background:transparent; color:#1D5BA8; }
+.contact-page .contact-intro-copy { max-width:100%; margin:0; }
+.contact-page .contact-intro p { color:#1D5BA8; }
+.contact-page .contact-intro h1 { max-width:1000px; margin-top:15px; color:#1D5BA8; font:900 clamp(52px,8vw,112px)/.86 'Anton','Barlow Condensed',sans-serif; letter-spacing:-.045em; }
+.contact-page .contact-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:start; gap:clamp(22px,3vw,44px); }
+.contact-page>.contact-layout>.contact-details-reveal,.contact-page>.contact-layout>.contact-form-reveal { min-width:0; margin:0; padding:0; }
+.contact-page .contact-card.contact-card { display:flex; flex-direction:column; gap:24px; padding:clamp(22px,3vw,40px); border-radius:26px; background:#191919; color:#F9F5EC; }
+.contact-page .contact-card-heading h2 { margin-top:12px; font-size:clamp(30px,3vw,42px); }
+.contact-page .contact-facts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:17px 22px; color:#F9F5ECd1; font-size:14px; line-height:1.5; }
+.contact-page .contact-facts>div { min-width:0; }
+.contact-page .contact-facts>div:first-child { grid-column:1/-1; }
+.contact-page .contact-facts svg { flex:none; color:#8db6ec; }
+.contact-page .contact-facts a { overflow-wrap:anywhere; }
+.contact-page .contact-map.contact-map { margin:0; padding:13px; border:1px solid #ffffff24; border-radius:18px; background:#ffffff08; }
+.contact-page .contact-map iframe { display:block; width:100%; height:clamp(260px,30vw,380px); margin-top:12px; border-radius:12px; }
+.contact-page .contact-map>a { margin-top:12px; }
+.contact-page .contact-socials { gap:11px; }
+.contact-page .contact-socials>a { display:grid; width:44px; height:44px; place-items:center; padding:0; border-color:#ffffff38; }
+.contact-page .contact-socials>a:hover { border-color:#F9F5EC; color:#F9F5EC; }
+.contact-page .contact-form { display:block; padding:clamp(24px,3vw,42px); border:1px solid #1D5BA81c; border-radius:26px; background:#fff; box-shadow:0 22px 64px #123d7812; }
+.contact-page .contact-form-heading { margin-bottom:30px; padding-bottom:21px; border-bottom:1px solid #1D5BA822; }
+.contact-page .contact-form-heading h2 { font-size:clamp(28px,3vw,38px); }
+.contact-page .contact-form label { margin-bottom:8px; color:#344c68; font-size:10px; }
+.contact-page .contact-form input,.contact-page .contact-form textarea { border:1px solid #1D5BA82c; border-radius:10px; background:#f6f9fd; }
+.contact-page .contact-form input { min-height:50px; }
+.contact-page .contact-form textarea { min-height:170px; resize:vertical; }
+.contact-page .contact-form input:focus,.contact-page .contact-form textarea:focus { border-color:#1D5BA8; box-shadow:0 0 0 3px #1D5BA81a; }
+.contact-page .contact-form button { min-height:50px; border-radius:9px; background:#1D5BA8; }
+.contact-page .contact-form button:hover { background:#123d78; }
+@media (max-width:900px) {
+  .contact-page .contact-layout { grid-template-columns:1fr; }
+  .contact-page .contact-map iframe { height:clamp(280px,55vw,420px); }
+}
+@media (max-width:600px) {
+  .contact-page { padding:38px 18px 64px; }
+  .contact-page .contact-intro { margin-bottom:28px; }
+  .contact-page .contact-intro h1 { font-size:clamp(48px,13vw,70px); }
+  .contact-page .contact-layout { gap:19px; }
+  .contact-page .contact-card.contact-card { gap:20px; padding:22px 18px; border-radius:20px; }
+  .contact-page .contact-facts { grid-template-columns:1fr; gap:15px; font-size:13px; }
+  .contact-page .contact-facts>div:first-child { grid-column:auto; }
+  .contact-page .contact-map.contact-map { padding:10px; }
+  .contact-page .contact-map iframe { height:280px; }
+  .contact-page .contact-form { padding:22px 18px; border-radius:20px; }
+  .contact-page .contact-form-heading { margin-bottom:22px; }
+  .contact-page .contact-form .grid { gap:18px; }
+}

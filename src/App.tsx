@@ -490,8 +490,8 @@ function ContactPage() {
 
   return (
     <section className="contact-page section-shell py-12 sm:py-16 lg:py-20">
-      <Reveal>
-        <div className="mb-12 max-w-3xl">
+      <Reveal className="contact-intro">
+        <div className="mb-12 max-w-3xl contact-intro-copy">
           <p className="font-sans text-xs font-semibold uppercase tracking-[0.3em] text-fornoBlue">
             Contact
           </p>
@@ -501,17 +501,17 @@ function ContactPage() {
         </div>
       </Reveal>
 
-      <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
-        <Reveal>
-          <div className="space-y-6 rounded-[2rem] bg-charcoal p-8 text-white">
-            <div>
+      <div className="contact-layout grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+        <Reveal className="contact-details-reveal">
+          <div className="contact-card space-y-6 rounded-[2rem] bg-charcoal p-8 text-white">
+            <div className="contact-card-heading">
               <p className="font-sans text-xs font-semibold uppercase tracking-[0.28em] text-warmIvory/75">
                 Visit or get in touch
               </p>
               <h2 className="mt-3 font-display text-4xl leading-none">Ratina Forno</h2>
             </div>
 
-            <div className="space-y-4 font-sans text-base text-warmIvory/80">
+            <div className="contact-facts space-y-4 font-sans text-base text-warmIvory/80">
               <div className="flex items-start gap-3">
                 <MapPin size={18} className="mt-1 text-fornoBlue" />
                 <span>Ratina Forno, 02, Shop 06, Ostwal Heights Building, Zone 3, Kanakia Road, Near Mira Road, Mumbai</span>
@@ -530,7 +530,7 @@ function ContactPage() {
               </div>
             </div>
 
-            <div className="rounded-[1.5rem] border border-white/10 bg-white/5 p-4">
+            <div className="contact-map rounded-[1.5rem] border border-white/10 bg-white/5 p-4">
               <p className="font-sans text-xs font-semibold uppercase tracking-[0.28em] text-warmIvory/75">
                 Map
               </p>
@@ -552,7 +552,7 @@ function ContactPage() {
               </a>
             </div>
 
-            <div className="flex gap-4 text-warmIvory">
+            <div className="contact-socials flex gap-4 text-warmIvory">
               <a href="https://www.instagram.com/ratina_forno/" target="_blank" rel="noreferrer" className="rounded-full border border-white/15 p-3 transition hover:border-fornoBlue hover:text-fornoBlue" aria-label="Instagram">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <rect x="3" y="3" width="18" height="18" rx="5" />
@@ -570,8 +570,12 @@ function ContactPage() {
           </div>
         </Reveal>
 
-        <Reveal delay={0.08}>
-          <form onSubmit={handleSubmit} noValidate className="rounded-[1.5rem] border border-charcoal/10 bg-white p-5 shadow-[0_20px_70px_rgba(25,25,25,0.04)] sm:rounded-[2rem] sm:p-8">
+        <Reveal delay={0.08} className="contact-form-reveal">
+          <form onSubmit={handleSubmit} noValidate className="contact-form rounded-[1.5rem] border border-charcoal/10 bg-white p-5 shadow-[0_20px_70px_rgba(25,25,25,0.04)] sm:rounded-[2rem] sm:p-8">
+            <div className="contact-form-heading">
+              <p className="font-sans text-xs font-semibold uppercase tracking-[0.24em] text-fornoBlue">A NOTE TO THE TEAM</p>
+              <h2 className="mt-3 font-display text-3xl leading-none text-charcoal">What’s on your mind?</h2>
+            </div>
             <div className="grid gap-6 sm:grid-cols-2">
               <div>
                 <label htmlFor="name" className="mb-2 block font-sans text-xs font-semibold uppercase tracking-[0.2em] text-charcoal/70">
