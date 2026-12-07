@@ -16,7 +16,7 @@ export interface MenuItem {
   name: string
   description: string
   price: string
-  image: string
+  image?: string
 }
 
 export const menuCategories: MenuCategory[] = [
@@ -29,15 +29,7 @@ export const menuCategories: MenuCategory[] = [
   'Beverages / Whole Day',
 ]
 
-const menuImages = {
-  pizza: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=80',
-  breads: 'https://images.unsplash.com/photo-1559847844-5315695dadae?auto=format&fit=crop&w=900&q=80',
-  salads: 'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=900&q=80',
-  mains: 'https://images.unsplash.com/photo-1559847844-5315695dadae?auto=format&fit=crop&w=900&q=80',
-  sides: 'https://images.unsplash.com/photo-1559847844-5315695dadae?auto=format&fit=crop&w=900&q=80',
-  dessert: 'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=900&q=80',
-  beverages: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=900&q=80',
-}
+const productImage = (filename: string) => `/Products/${filename}`
 
 export const menuItems: MenuItem[] = [
   {
@@ -47,7 +39,7 @@ export const menuItems: MenuItem[] = [
     name: 'Buratta Pizza',
     description: 'Tomato Sauce, Mozzarela, Buratta, Rocket Leaves, Basil Pesto, Parmesan',
     price: '₹525',
-    image: menuImages.pizza,
+    image: productImage('Buratta Pizza.jpg'),
   },
   {
     id: 'pizza-02',
@@ -56,7 +48,7 @@ export const menuItems: MenuItem[] = [
     name: 'Four Cheese Pizza',
     description: 'White Sauce, Mozzarela, Parmesan, Cheddar, Cream Cheese, Spring Onion',
     price: '₹410',
-    image: menuImages.pizza,
+    image: productImage('Four Cheese Pizza.jpg'),
   },
   {
     id: 'pizza-03',
@@ -65,7 +57,7 @@ export const menuItems: MenuItem[] = [
     name: 'Truffle Mushroom Pizza',
     description: 'White Sauce, Wild Mushroom, Truffle Paste, Mozzarela, Spring Onion, Jalapeno',
     price: '₹590',
-    image: menuImages.pizza,
+    image: productImage('Truffle Mushroom Pizza.jpg'),
   },
   {
     id: 'pizza-04',
@@ -74,7 +66,7 @@ export const menuItems: MenuItem[] = [
     name: 'Paneer Tikka Pizza',
     description: 'White Sauce, Marinated Paneer, Roasted Veg, Mozzarella, Herb Sauce',
     price: '₹410',
-    image: menuImages.pizza,
+    image: productImage('Paneer Tikka Pizza.jpg'),
   },
   {
     id: 'pizza-05',
@@ -83,7 +75,7 @@ export const menuItems: MenuItem[] = [
     name: 'Chicken Tikka Pizza',
     description: 'White Sauce, Marinated Chicken, Roasted Veg, Mozzarella, Herb Sauce',
     price: '₹410',
-    image: menuImages.pizza,
+    image: productImage('Chicken Tikka Pizza.jpg'),
   },
   {
     id: 'pizza-06',
@@ -92,7 +84,7 @@ export const menuItems: MenuItem[] = [
     name: 'Buffalo Chicken Pizza',
     description: 'White Sauce, Chicken W Buff Sauce, Roasted Veg, Mozzarela',
     price: '₹450',
-    image: menuImages.pizza,
+    image: productImage('Buffalo Chicken Pizza.jpg'),
   },
   {
     id: 'pizza-07',
@@ -101,7 +93,7 @@ export const menuItems: MenuItem[] = [
     name: 'Pepproni Pizza',
     description: 'Tomato Sauce, Mozzarela, Pepproni, Hot Chilli Oil, Jalapeno',
     price: '₹450',
-    image: menuImages.pizza,
+    image: productImage('Pepproni Pizza.jpg'),
   },
   {
     id: 'pizza-08',
@@ -110,7 +102,7 @@ export const menuItems: MenuItem[] = [
     name: 'Margherita Pizza',
     description: 'Tomato Sauce, Mozzarela, Sundried Tomato, Basil Fresh',
     price: '₹310',
-    image: menuImages.pizza,
+    image: productImage('Margherita Pizza.jpg'),
   },
   {
     id: 'bread-01',
@@ -119,7 +111,7 @@ export const menuItems: MenuItem[] = [
     name: 'Cheesy Garlic Bread',
     description: 'Fresh Garlic, Parmesan, Mozzerella, Served With Herb Butter',
     price: '₹290',
-    image: menuImages.breads,
+    image: productImage('Cheesy Garlic Bread.jpg'),
   },
   {
     id: 'bread-02',
@@ -128,7 +120,7 @@ export const menuItems: MenuItem[] = [
     name: 'Roasted Cheese Sandwich',
     description: 'Mix Cheese, Served With Herb Roasted Potato',
     price: '₹295',
-    image: menuImages.breads,
+    image: productImage('Roasted Cheese Sandwich.jpg'),
   },
   {
     id: 'bread-03',
@@ -137,7 +129,7 @@ export const menuItems: MenuItem[] = [
     name: 'Chicken Pitta Pocket',
     description: 'Grilled Chicken, Romaine, Chilli Pesto',
     price: '₹280',
-    image: menuImages.breads,
+    image: productImage('Chicken Pitta Pocket.jpg'),
   },
   {
     id: 'bread-04',
@@ -146,7 +138,7 @@ export const menuItems: MenuItem[] = [
     name: 'Chicken Half Moon',
     description: 'Chicken Grilled, Romaine, Garlic Chilli Yogurt, Herb Sauce',
     price: '₹335',
-    image: menuImages.breads,
+    image: productImage('Chicken Half Moon.jpg'),
   },
   {
     id: 'bread-05',
@@ -155,7 +147,7 @@ export const menuItems: MenuItem[] = [
     name: 'Tomato Mozzarela',
     description: 'Basil Pesto, Sliced Mozzarela, Cherry Tomato, Parmesan',
     price: '₹310',
-    image: menuImages.breads,
+    image: productImage('Tomato Mozzarela.jpg'),
   },
   {
     id: 'salad-01',
@@ -164,7 +156,7 @@ export const menuItems: MenuItem[] = [
     name: 'Smoked Chicken Ceasar',
     description: 'Ice Berge, Romaine, Dressing, Smoked Chicken, Crispy Bread, Parmesan Shavings',
     price: '₹240',
-    image: menuImages.salads,
+    image: productImage('Smoked Chicken Ceasar.jpg'),
   },
   {
     id: 'salad-02',
@@ -173,7 +165,7 @@ export const menuItems: MenuItem[] = [
     name: 'Kale Quinoa',
     description: 'Kale Leaves, Try Quinoa, Mix Nuts, Sweet Lime Dressing',
     price: '₹340',
-    image: menuImages.salads,
+    image: productImage('Kale Quiona.jpg'),
   },
   {
     id: 'salad-03',
@@ -182,7 +174,7 @@ export const menuItems: MenuItem[] = [
     name: 'Avocado Chicken Bowl',
     description: 'Avocado, Grilled Chicken, Cherry Tomato, Pesto',
     price: '₹360',
-    image: menuImages.salads,
+    image: productImage('Avocado Chicken Bowl.jpg'),
   },
   {
     id: 'salad-04',
@@ -191,7 +183,7 @@ export const menuItems: MenuItem[] = [
     name: 'Buratta',
     description: 'Red Grapes, Cherry Tomato, Basil Pesto, Buratta, Rocket Leaves, Balsamic Glaze, Walnuts',
     price: '₹350',
-    image: menuImages.salads,
+    image: productImage('Buratta Salad.jpg'),
   },
   {
     id: 'main-01',
@@ -200,7 +192,7 @@ export const menuItems: MenuItem[] = [
     name: 'Fusilli With Tomato',
     description: 'Creamy Tomato Sauce, Parmesan Cheese',
     price: '₹390',
-    image: menuImages.mains,
+    image: productImage('Fusilli with tomato.jpg'),
   },
   {
     id: 'main-02',
@@ -209,7 +201,7 @@ export const menuItems: MenuItem[] = [
     name: 'Pesto Linguine',
     description: 'Basil Pesto, Roasted Almond Flakes, Parmesan',
     price: '₹430',
-    image: menuImages.mains,
+    image: productImage('Pesto Linguine.jpg'),
   },
   {
     id: 'main-03',
@@ -218,7 +210,7 @@ export const menuItems: MenuItem[] = [
     name: 'Chicken Meat Balls',
     description: 'Herby Chicken Balls Cooked In Tomato Sauce Served With 2 Pcs Of Pita',
     price: '₹490',
-    image: menuImages.mains,
+    image: productImage('Chicken Meat Balls.jpg'),
   },
   {
     id: 'main-04',
@@ -227,7 +219,7 @@ export const menuItems: MenuItem[] = [
     name: 'Grilled Chicken With Mashed Potato',
     description: 'Marinated Chicken Breast Cooked In Mustard Sauce And Served With Mashed Potato',
     price: '₹390',
-    image: menuImages.mains,
+    image: productImage('Grilled Chicken with Mashed Potato.jpg'),
   },
   {
     id: 'main-05',
@@ -236,7 +228,7 @@ export const menuItems: MenuItem[] = [
     name: 'Sundried Tomato Mascarpone',
     description: 'Sundried Tomato Pesto, Orecchiette, Mascarpone',
     price: '₹460',
-    image: menuImages.mains,
+    image: productImage('Sundried Tomato Mascarpone.jpg'),
   },
   {
     id: 'main-06',
@@ -245,7 +237,7 @@ export const menuItems: MenuItem[] = [
     name: 'Fusilli Alfredo',
     description: 'Mushroom, Chicken, Parmesan',
     price: '₹455',
-    image: menuImages.mains,
+    image: productImage('Fusilli Alfredo.jpg'),
   },
   {
     id: 'main-07',
@@ -254,7 +246,6 @@ export const menuItems: MenuItem[] = [
     name: 'Linguine',
     description: 'Chicken Thigh Boneless, Mushroom, Green Peas',
     price: '₹465',
-    image: menuImages.mains,
   },
   {
     id: 'main-08',
@@ -263,7 +254,7 @@ export const menuItems: MenuItem[] = [
     name: 'Chicken Bolognese',
     description: 'Chicken Mince Cooked In Tomato Sauce',
     price: '₹450',
-    image: menuImages.mains,
+    image: productImage('Chicken Bolognese.jpg'),
   },
   {
     id: 'main-09',
@@ -272,7 +263,7 @@ export const menuItems: MenuItem[] = [
     name: 'Grilled Chicken With Roasted Potato',
     description: 'Smokey Grilled Chicken, Mushroom Sauce, Roasted Herb Potato',
     price: '₹410',
-    image: menuImages.mains,
+    image: productImage('Grilled Chicken with roasted potato.jpg'),
   },
   {
     id: 'side-01',
@@ -281,7 +272,6 @@ export const menuItems: MenuItem[] = [
     name: 'Pitta Bread 2pcs',
     description: 'No description provided',
     price: '₹95',
-    image: menuImages.sides,
   },
   {
     id: 'side-02',
@@ -290,7 +280,6 @@ export const menuItems: MenuItem[] = [
     name: 'Grilled Chicken',
     description: 'No description provided',
     price: '₹145',
-    image: menuImages.sides,
   },
   {
     id: 'side-03',
@@ -299,7 +288,6 @@ export const menuItems: MenuItem[] = [
     name: 'Roasted Potato',
     description: 'No description provided',
     price: '₹120',
-    image: menuImages.sides,
   },
   {
     id: 'side-04',
@@ -308,7 +296,6 @@ export const menuItems: MenuItem[] = [
     name: 'Fresh Garlic Bread',
     description: 'No description provided',
     price: '₹180',
-    image: menuImages.sides,
   },
   {
     id: 'side-05',
@@ -317,7 +304,6 @@ export const menuItems: MenuItem[] = [
     name: 'Mashed Potato',
     description: 'No description provided',
     price: '₹130',
-    image: menuImages.sides,
   },
   {
     id: 'dessert-01',
@@ -326,7 +312,7 @@ export const menuItems: MenuItem[] = [
     name: 'Tiramisu',
     description: 'Coffee Sponge, Mascarpone Cheese, Egg, Coffee Powder',
     price: '₹430',
-    image: menuImages.dessert,
+    image: productImage('Tiramisu.jpg'),
   },
   {
     id: 'dessert-02',
@@ -335,7 +321,6 @@ export const menuItems: MenuItem[] = [
     name: 'Pancake',
     description: 'Served With Nutella And Maple Syrup',
     price: '₹360',
-    image: menuImages.dessert,
   },
   {
     id: 'beverage-01',
@@ -344,7 +329,6 @@ export const menuItems: MenuItem[] = [
     name: 'Cold Coffee',
     description: 'Filtered Coffee, Sweet Milk, Caramel Sauce, Whipping Cream',
     price: '₹190',
-    image: menuImages.beverages,
   },
   {
     id: 'beverage-02',
@@ -353,7 +337,6 @@ export const menuItems: MenuItem[] = [
     name: 'Cold Biscoff',
     description: 'Biscoff, Fresh Milk, Whipping Cream, Biscoff Powder',
     price: '₹260',
-    image: menuImages.beverages,
   },
   {
     id: 'beverage-03',
@@ -362,7 +345,6 @@ export const menuItems: MenuItem[] = [
     name: 'Avocado And Nuts',
     description: 'Avacado, Milk, Mix Nuts, Honey, Almond Flakes',
     price: '₹240',
-    image: menuImages.beverages,
   },
   {
     id: 'beverage-04',
@@ -371,6 +353,5 @@ export const menuItems: MenuItem[] = [
     name: 'Banana And Peanut',
     description: 'Banana, Milk, Honey, Peanut Butter,',
     price: '₹220',
-    image: menuImages.beverages,
   },
 ]
