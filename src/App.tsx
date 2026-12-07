@@ -146,7 +146,7 @@ function AppLayout() {
           </Link>
 
           <nav className="hidden items-center gap-8 lg:flex">
-            {navItems.map((item) => item.label === 'Our Philosophy' || item.label === 'Our Story' ? (
+            {navItems.filter((item) => item.label !== 'Menu').map((item) => item.label === 'Our Philosophy' || item.label === 'Our Story' ? (
               <Link
                 key={item.label}
                 to={item.label === 'Our Story' ? '/#our-philosophy' : item.to}
@@ -166,10 +166,11 @@ function AppLayout() {
             ))}
           </nav>
 
-          <div className="hidden items-center gap-3 lg:flex">
+          <div className="home-nav-actions hidden items-center gap-3 lg:flex">
+            <Link to="/menu" className="home-nav-menu">Menu</Link>
             <a
               href={orderUrl}
-              className="inline-flex items-center gap-2 rounded-full border border-[#1D5BA8] bg-[#1D5BA8] px-5 py-2.5 text-sm font-semibold uppercase tracking-[0.14em] text-[#fcf5e9] transition hover:bg-[#1D5BA8]"
+              className="home-nav-order inline-flex items-center gap-2 rounded-full border border-[#1D5BA8] bg-[#1D5BA8] px-5 py-2.5 text-sm font-semibold uppercase tracking-[0.14em] text-[#fcf5e9] transition hover:bg-[#1D5BA8]"
             >
               Order now <ArrowUpRight size={16} aria-hidden="true" />
             </a>
