@@ -9,7 +9,7 @@ import {
   Send,
   X,
 } from 'lucide-react'
-import { useLayoutEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react'
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { menuCategories, menuItems, type MenuCategory, type MenuDietary } from './data/menu'
 import KitchenStory from './KitchenStory'
@@ -53,7 +53,7 @@ function BrandPattern({ className = '', variant = 'blue' }: { className?: string
 function Reveal({ children, delay = 0, className }: { children: ReactNode; delay?: number; className?: string }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 24 }}
+      initial={false}
       whileInView={{ opacity: 1, y: 0 }}
       className={className}
       viewport={{ once: true, amount: 0.2 }}
@@ -85,6 +85,57 @@ function AppLayout() {
 
     window.scrollTo(0, 0)
   }, [location.pathname, location.search, location.hash])
+
+  useEffect(() => {
+    const loader = document.getElementById('site-loader')
+    if (!loader) return
+
+    let cancelled = false
+    let minimumTimer = 0
+    let exitTimer = 0
+    let removeImageListeners = () => undefined
+    const heroImage = document.querySelector<HTMLImageElement>('main img[fetchpriority="high"]')
+    const imageReady = heroImage
+      ? new Promise<void>((resolve) => {
+          let settled = false
+          const finish = () => {
+            if (settled) return
+            settled = true
+            heroImage.removeEventListener('load', finish)
+            heroImage.removeEventListener('error', finish)
+            removeImageListeners = () => undefined
+            void heroImage.decode().catch(() => undefined).finally(resolve)
+          }
+          if (heroImage.complete) finish()
+          else {
+            heroImage.addEventListener('load', finish, { once: true })
+            heroImage.addEventListener('error', finish, { once: true })
+            removeImageListeners = () => {
+              heroImage.removeEventListener('load', finish)
+              heroImage.removeEventListener('error', finish)
+            }
+          }
+        })
+      : Promise.resolve()
+    const minimumShowTime = new Promise<void>((resolve) => {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      minimumTimer = window.setTimeout(resolve, reducedMotion ? 100 : 1380)
+    })
+
+    void Promise.all([imageReady, minimumShowTime]).then(() => {
+      if (cancelled) return
+      loader.classList.add('is-ready', 'is-exiting')
+      document.body.classList.remove('boot-loading')
+      exitTimer = window.setTimeout(() => loader.remove(), 420)
+    })
+
+    return () => {
+      cancelled = true
+      window.clearTimeout(minimumTimer)
+      window.clearTimeout(exitTimer)
+      removeImageListeners()
+    }
+  }, [])
 
   return (
     <div className="min-h-screen bg-warmIvory text-charcoal">
@@ -186,7 +237,7 @@ function HomePage() {
   return (
     <div className="home-campaign home-editorial">
       <section className="home-hero" aria-label="Ratina Forno hero banner">
-        <img className="home-hero-image" src="/hero%20banner.png" alt="Freshly baked Neapolitan pizza topped with basil" fetchPriority="high" />
+        <img className="home-hero-image" src="/hero-banner.jpg" srcSet="/hero-banner-1440.jpg 1440w, /hero-banner.jpg 2400w" sizes="100vw" alt="Freshly baked Neapolitan pizza topped with basil" fetchPriority="high" decoding="async" />
       </section>
       <div className="home-hero-checker" aria-hidden="true" />
 
