@@ -1,6 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import {
-  ArrowRight,
   ArrowUpRight,
   Clock3,
   Mail,
@@ -13,6 +12,7 @@ import {
 import { useLayoutEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react'
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { menuCategories, menuItems, type MenuCategory, type MenuDietary } from './data/menu'
+import KitchenStory from './KitchenStory'
 
 const logoUrl = '/LOGO.svg'
 const orderUrl = 'https://zomato.onelink.me/xqzv/lt0u9mlw'
@@ -20,12 +20,14 @@ const orderUrl = 'https://zomato.onelink.me/xqzv/lt0u9mlw'
 const navItems = [
   { label: 'Home', to: '/' },
   { label: 'Our Story', to: '/story' },
+  { label: 'Kitchen Story', to: '/the-kitchen-story' },
   { label: 'Menu', to: '/menu' },
-  { label: 'Our Philosophy', to: '/#philosophy' },
+  { label: 'Our Philosophy', to: '/#our-philosophy' },
   { label: 'Contact', to: '/contact' },
 ]
 
-const previewMenu = menuItems.slice(0, 3)
+const homePicks = menuItems.filter((item) => item.image).slice(0, 4)
+const bestseller = menuItems.find((item) => item.name === 'Buratta Pizza')
 
 function BrandPattern({ className = '', variant = 'blue' }: { className?: string; variant?: 'blue' | 'ivory' }) {
   const stroke = variant === 'blue' ? '#1D5BA8' : '#F9F5EC'
@@ -48,11 +50,12 @@ function BrandPattern({ className = '', variant = 'blue' }: { className?: string
   )
 }
 
-function Reveal({ children, delay = 0 }: { children: ReactNode; delay?: number }) {
+function Reveal({ children, delay = 0, className }: { children: ReactNode; delay?: number; className?: string }) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
+      className={className}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.6, ease: 'easeOut', delay }}
     >
@@ -61,9 +64,18 @@ function Reveal({ children, delay = 0 }: { children: ReactNode; delay?: number }
   )
 }
 
+function IngredientAnatomy() {
+  return (
+    <figure className="philosophy-anatomy">
+      <img src="/anatomy-display.png" alt="An exploded view of the pizza ingredients, from olive oil and basil to tomato sauce and dough" loading="lazy" />
+    </figure>
+  )
+}
+
 function AppLayout() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const location = useLocation()
+  const philosophyIsActive = location.pathname === '/' && location.hash === '#our-philosophy'
 
   useLayoutEffect(() => {
     if (location.hash) {
@@ -76,23 +88,27 @@ function AppLayout() {
 
   return (
     <div className="min-h-screen bg-warmIvory text-charcoal">
-      <header className="sticky top-0 z-50 border-b border-white/15" style={{ background: '#fcf5e9', color: '#1D5BA8' }}>
+      <header className={`site-header sticky top-0 z-50 border-b border-white/15 home-nav${location.pathname === '/' ? ' home-nav-overlay' : ''}`} style={{ background: '#fcf5e9', color: '#1D5BA8' }}>
         <div className="section-shell flex items-center justify-between py-4">
           <Link to="/" className="flex items-center gap-3" aria-label="Ratina Forno home">
             <img src={logoUrl} alt="Ratina Forno logo" className="h-12 w-auto" />
           </Link>
 
           <nav className="hidden items-center gap-8 lg:flex">
-            {navItems.map((item) => (
+            {navItems.map((item) => item.label === 'Our Philosophy' || item.label === 'Our Story' ? (
+              <Link
+                key={item.label}
+                to={item.label === 'Our Story' ? '/#our-philosophy' : item.to}
+                className={`font-sans text-sm font-semibold tracking-[0.18em] uppercase transition-colors${item.label === 'Our Philosophy' && philosophyIsActive ? ' is-current' : ''}`}
+              >
+                {item.label}
+              </Link>
+            ) : (
               <NavLink
                 key={item.label}
                 to={item.to}
                 end={item.to === '/'}
-                className={({ isActive }) =>
-                  `font-sans text-sm font-semibold tracking-[0.18em] uppercase transition-colors ${
-                    isActive ? 'text-[#1D5BA8]' : 'text-[#1D5BA8] hover:text-[#1D5BA8]'
-                  }`
-                }
+                className="font-sans text-sm font-semibold tracking-[0.18em] uppercase transition-colors"
               >
                 {item.label}
               </NavLink>
@@ -129,19 +145,15 @@ function AppLayout() {
             >
               <div className="section-shell flex flex-col gap-4 py-5">
                 {navItems.map((item) => (
-                  <NavLink
-                    key={item.label}
-                    to={item.to}
-                    end={item.to === '/'}
-                    onClick={() => setMobileOpen(false)}
-                    className={({ isActive }) =>
-                      `font-sans text-sm font-semibold uppercase tracking-[0.18em] ${
-                        isActive ? 'text-[#1D5BA8]' : 'text-[#1D5BA8]'
-                      }`
-                    }
-                  >
-                    {item.label}
-                  </NavLink>
+                  item.label === 'Our Philosophy' || item.label === 'Our Story' ? (
+                    <Link key={item.label} to={item.label === 'Our Story' ? '/#our-philosophy' : item.to} onClick={() => setMobileOpen(false)} className="font-sans text-sm font-semibold uppercase tracking-[0.18em] text-[#1D5BA8]">
+                      {item.label}
+                    </Link>
+                  ) : (
+                    <NavLink key={item.label} to={item.to} end={item.to === '/'} onClick={() => setMobileOpen(false)} className="font-sans text-sm font-semibold uppercase tracking-[0.18em] text-[#1D5BA8]">
+                      {item.label}
+                    </NavLink>
+                  )
                 ))}
                 <a
                   href={orderUrl}
@@ -159,6 +171,7 @@ function AppLayout() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/story" element={<StoryPage />} />
+          <Route path="/the-kitchen-story" element={<KitchenStory />} />
           <Route path="/menu" element={<MenuPage />} />
           <Route path="/contact" element={<ContactPage />} />
         </Routes>
@@ -171,36 +184,59 @@ function AppLayout() {
 
 function HomePage() {
   return (
-    <div className="home-campaign">
-      <div className="campaign-shell">
-        <section className="campaign-hero">
-          <img className="campaign-food" src="/hero-banner.jpg" alt="Freshly baked Ratina Forno pizza topped with basil" />
-          <div className="campaign-wash" />
-          <div className="campaign-copy">
-            <p>AUTHENTIC NEOPOLITAN PIZZA</p>
-            <h1><span className="campaign-headline-line">GOOD DOUGH.</span><span>GOOD FIRE.</span></h1>
-            <div className="campaign-subtitle">MADE FOR<br />SHARING</div>
-            <Link to="/menu" className="campaign-order">Explore the menu <ArrowUpRight size={18} /></Link>
-          </div>
-          <div className="checker" aria-hidden="true" />
-        </section>
-        <section className="campaign-story" id="philosophy">
-          <span className="story-script">Ratina Forno</span>
-          <h2>GOOD FOOD BRINGS US TOGETHER.</h2>
-          <p>Rooted in European food culture, made with patience, quality ingredients and a deep respect for the fire. A little craft, a lot of heart — served fresh at your table.</p>
-          <Link to="/story" className="story-link">A little more about us <ArrowRight size={16} /></Link>
-          <span className="story-mark">RF</span>
-        </section>
-      </div>
-      <section className="campaign-menu section-shell" id="menu-preview">
-        <div className="campaign-menu-heading"><div><span>STRAIGHT FROM THE OVEN</span><h2>Made to be shared.</h2></div><Link to="/menu">See the full menu <ArrowUpRight size={17} /></Link></div>
-        <div className="campaign-cards">
-          {previewMenu.map((item, index) => <Link to="/menu" className={`campaign-card card-${index + 1}`} key={item.id}>
-            <img src={item.image} alt={item.name} />
-            <span className="card-index">0{index + 1} / RATINA FORNO</span>
-            <div><span>{item.category}</span><h3>{item.name}</h3><p>Discover the menu <ArrowUpRight size={16} /></p></div>
-          </Link>)}
+    <div className="home-campaign home-editorial">
+      <section className="home-hero" aria-label="Ratina Forno hero banner">
+        <img className="home-hero-image" src="/hero%20banner.png" alt="Freshly baked Neapolitan pizza topped with basil" fetchPriority="high" />
+      </section>
+      <div className="home-hero-checker" aria-hidden="true" />
+
+      <section className="home-menu-editorial" id="home-menu" aria-labelledby="home-menu-title">
+        <div className="home-menu-heading">
+          <h2 id="home-menu-title">A table<br /><i>worth</i> sharing.</h2>
+          <Link to="/menu" className="home-all-menu">The full menu <ArrowUpRight size={18} /></Link>
         </div>
+        <div className="home-picks">
+          {homePicks.map((item, index) => (
+            <Link to="/menu" className={`home-pick home-pick-${index + 1}`} key={item.id}>
+              <figure><img src={item.image} alt={item.name} loading="lazy" /><span>0{index + 1}</span></figure>
+              <div className="home-pick-copy"><span>{item.category}</span><h3>{item.name}</h3><p>{item.description}</p></div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {bestseller && (
+        <section className="home-bestseller" aria-labelledby="bestseller-title">
+          <div className="bestseller-backdrop" aria-hidden="true">BEST<br />SELLER</div>
+          <Reveal className="bestseller-visual">
+            <figure>
+              <img src={bestseller.image} alt={bestseller.name} loading="lazy" />
+              <figcaption><span>RATINA</span><span>FORNO</span></figcaption>
+            </figure>
+          </Reveal>
+          <Reveal className="bestseller-copy" delay={0.12}>
+            <p className="bestseller-eyebrow">BESTSELLER <span>✳</span></p>
+            <h2 id="bestseller-title">Buratta<br /><i>Pizza.</i></h2>
+            <p className="bestseller-description">{bestseller.description}</p>
+            <div className="bestseller-action">
+              <span className="bestseller-price">{bestseller.price}</span>
+              <Link to="/menu" aria-label={`Explore ${bestseller.name} on the menu`}>
+                Discover the dish <ArrowUpRight size={18} />
+              </Link>
+            </div>
+          </Reveal>
+          <span className="bestseller-stamp" aria-hidden="true">01<br />RF</span>
+        </section>
+      )}
+
+      <section className="home-story-panel" id="our-philosophy">
+        <div className="home-story-giant" aria-hidden="true">BUONA<br />TAVOLA</div>
+        <div className="home-story-copy">
+          <h2>GOOD FOOD<br />BRINGS US<br /><i>TOGETHER.</i></h2>
+          <p>Rooted in European food culture, made with patience, quality ingredients and a deep respect for the fire. A little craft, a lot of heart — served fresh at your table.</p>
+          <Link to="/story" className="home-story-link">A little more about us <ArrowUpRight size={18} /></Link>
+        </div>
+        <IngredientAnatomy />
       </section>
     </div>
   )
@@ -212,59 +248,40 @@ function StoryPage() {
       title: 'A modern pizzeria shaped by European food culture.',
       copy:
         'Ratina Forno is a contemporary pizzeria rooted in the rituals of European cooking: patience, good ingredients and a respect for the fire that brings food to life. We bring this spirit into every pizza, every table and every hour of service.',
-      image:
-        'https://images.unsplash.com/photo-1548365328-9f547fb9587c?auto=format&fit=crop&w=1200&q=80',
+      image: '/Products/Buratta Pizza.jpg',
     },
     {
       title: 'Our mission is simple: make good food feel everyday and memorable.',
       copy:
         'To bring people closer to authentic European food culture through thoughtfully crafted pizzas, quality ingredients and time-honoured techniques. Ratina Forno aims to make good food an everyday pleasure where tradition meets freshness and every bite reflects a passion for doing things right.',
-      image:
-        'https://images.unsplash.com/photo-1552539618-7eec9b4d1796?auto=format&fit=crop&w=1200&q=80',
+      image: '/Products/Truffle Mushroom Pizza.jpg',
     },
   ]
 
   return (
     <>
-      <section className="section-shell py-16 lg:py-20">
-        <Reveal>
-          <div className="max-w-4xl">
-            <p className="font-sans text-xs font-semibold uppercase tracking-[0.3em] text-fornoBlue">
-              Our story
-            </p>
-            <h1 className="mt-4 font-display text-4xl leading-[0.98] text-charcoal sm:text-6xl lg:text-7xl">
-              Rooted in craft. Built for sharing.
-            </h1>
-          </div>
+      <section className="story-cover">
+        <figure className="story-cover-photo">
+          <img src="/Products/Margherita Pizza.jpg" alt="Margherita pizza with basil and mozzarella" fetchPriority="high" />
+          <figcaption>RATINA FORNO · OUR STORY</figcaption>
+        </figure>
+        <Reveal className="story-cover-words">
+          <p>Our story</p>
+          <h1>Rooted in craft.<br /><i>Built for sharing.</i></h1>
+          <span className="story-cover-ornament" aria-hidden="true">RF</span>
         </Reveal>
       </section>
 
-      <section className="bg-warmIvory py-8 lg:py-14">
-        <div className="section-shell">
-          <Reveal>
-            <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
-              <div className="overflow-hidden rounded-[2rem] border border-charcoal/10 bg-white p-3 shadow-[0_30px_80px_rgba(25,25,25,0.05)]">
-                <img
-                  src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=80"
-                  alt="European-style dishes and warm dining ambience"
-                  className="h-[clamp(260px,70vw,560px)] w-full rounded-[1.5rem] object-cover"
-                />
-              </div>
-              <div className="space-y-6">
-                <p className="font-sans text-base leading-relaxed text-charcoal/75">
-                  Ratina Forno began with a simple conviction: the best pizza is built on patience, clarity and a strong sense of place. We look to European dining traditions for their generosity, confidence and ritual — not excess or performance, but warmth and honesty.
-                </p>
-                <p className="font-sans text-base leading-relaxed text-charcoal/75">
-                  The food is expressive and grounded. The atmosphere is welcoming. The pace is unhurried. The purpose is always the same: to serve food that feels considered, satisfying and worth sharing.
-                </p>
-              </div>
-            </div>
-          </Reveal>
-        </div>
+      <section className="story-manifesto">
+        <h2>Ratina<br /><i>Forno.</i></h2>
+        <Reveal className="story-manifesto-copy">
+          <p>Ratina Forno began with a simple conviction: the best pizza is built on patience, clarity and a strong sense of place. We look to European dining traditions for their generosity, confidence and ritual — not excess or performance, but warmth and honesty.</p>
+          <p>The food is expressive and grounded. The atmosphere is welcoming. The pace is unhurried. The purpose is always the same: to serve food that feels considered, satisfying and worth sharing.</p>
+        </Reveal>
       </section>
 
       {storySections.map((section, index) => (
-        <section key={section.title} className={index % 2 === 0 ? 'section-shell py-16 lg:py-20' : 'bg-charcoal py-16 text-white lg:py-20'}>
+        <section key={section.title} className={`story-chapter story-chapter-${index + 1} ${index % 2 === 0 ? 'section-shell py-16 lg:py-20' : 'bg-charcoal py-16 text-white lg:py-20'}`}>
           <Reveal>
             <div className="grid gap-8 lg:grid-cols-2 lg:items-center">
               <div className={index % 2 === 0 ? 'order-1' : 'order-2'}>
@@ -284,6 +301,7 @@ function StoryPage() {
                     src={section.image}
                     alt={section.title}
                     className="h-[clamp(240px,60vw,420px)] w-full rounded-[1.5rem] object-cover"
+                    loading="lazy"
                   />
                 </div>
               </div>
@@ -292,7 +310,7 @@ function StoryPage() {
         </section>
       ))}
 
-      <section className="section-shell py-16 lg:py-20">
+      <section className="story-values section-shell py-16 lg:py-20">
         <Reveal>
           <div className="rounded-[2.5rem] bg-fornoBlue p-8 text-white lg:p-12">
             <div className="grid gap-6 lg:grid-cols-3">
@@ -337,7 +355,7 @@ function MenuPage() {
   )
 
   return (
-    <section className="section-shell py-12 sm:py-16 lg:py-20">
+    <section className="menu-page section-shell py-12 sm:py-16 lg:py-20">
       <Reveal>
         <div className="max-w-3xl">
           <p className="font-sans text-xs font-semibold uppercase tracking-[0.3em] text-fornoBlue">
@@ -349,7 +367,7 @@ function MenuPage() {
         </div>
       </Reveal>
 
-      <div className="sticky top-20 z-40 mt-8 bg-warmIvory py-3 sm:mt-10">
+      <div className="menu-controls sticky top-20 z-40 mt-8 bg-warmIvory py-3 sm:mt-10">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
           <div className="min-w-0 flex-1 overflow-x-auto">
             <div className="flex w-max flex-nowrap gap-1.5">
@@ -393,27 +411,22 @@ function MenuPage() {
         </div>
       </div>
 
-      <div className="mt-10 divide-y divide-charcoal/15 border-y border-charcoal/15">
+      <div className="menu-items mt-10">
         {visibleItems.map((item, index) => (
-          <Reveal key={item.id} delay={index * 0.05}>
-            <article className="py-6 sm:py-7">
-              <div className="flex items-start gap-4 sm:gap-6">
-                {item.image && (
-                  <img
-                    src={item.image}
-                    alt={item.name}
-                    className="aspect-square w-24 shrink-0 rounded-lg object-cover sm:w-32"
-                  />
-                )}
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-start justify-between gap-4">
-                    <h3 className="font-display text-2xl leading-tight text-charcoal sm:text-3xl">{item.name}</h3>
-                    <span className="shrink-0 pt-1 font-sans text-lg font-semibold uppercase tracking-[0.18em] text-fornoBlue">
-                      {item.price}
-                    </span>
-                  </div>
-                  <p className="mt-2 font-sans text-base leading-relaxed text-charcoal/75">{item.description}</p>
+          <Reveal key={item.id} delay={index * 0.05} className="menu-item-reveal">
+            <article className={`menu-item${item.image ? ' has-photo' : ' no-photo'}`}>
+              {item.image && (
+                <figure className="menu-item-art">
+                  <img src={item.image} alt={item.name} className="menu-item-photo" loading="lazy" />
+                </figure>
+              )}
+              <div className="menu-item-copy">
+                <div className="menu-item-meta"><span>{item.category}</span><span>{item.dietary}</span></div>
+                <div className="menu-item-heading">
+                  <h3>{item.name}</h3>
+                  <span className="menu-item-price">{item.price}</span>
                 </div>
+                <p>{item.description}</p>
               </div>
             </article>
           </Reveal>
@@ -476,7 +489,7 @@ function ContactPage() {
   }
 
   return (
-    <section className="section-shell py-12 sm:py-16 lg:py-20">
+    <section className="contact-page section-shell py-12 sm:py-16 lg:py-20">
       <Reveal>
         <div className="mb-12 max-w-3xl">
           <p className="font-sans text-xs font-semibold uppercase tracking-[0.3em] text-fornoBlue">
@@ -684,22 +697,22 @@ function Footer() {
 
           <div>
             <p className="font-sans text-xs font-semibold uppercase tracking-[0.26em] text-fornoBlue">
-              Social
+              Connect
             </p>
             <ul className="mt-4 space-y-3 font-sans text-sm text-charcoal/75">
               <li>
-                <a href="https://instagram.com" target="_blank" rel="noreferrer" className="hover:text-fornoBlue">
-                  Instagram placeholder
+                <a href="https://www.instagram.com/ratina_forno/" target="_blank" rel="noreferrer" className="hover:text-fornoBlue">
+                  Instagram
                 </a>
               </li>
               <li>
-                <a href="https://facebook.com" target="_blank" rel="noreferrer" className="hover:text-fornoBlue">
-                  Facebook placeholder
+                <a href="mailto:thecrustandcompany@gmail.com" className="hover:text-fornoBlue">
+                  Email
                 </a>
               </li>
               <li>
-                <a href="https://www.tiktok.com" target="_blank" rel="noreferrer" className="hover:text-fornoBlue">
-                  TikTok placeholder
+                <a href="https://wa.me/919136927636" target="_blank" rel="noreferrer" className="hover:text-fornoBlue">
+                  WhatsApp
                 </a>
               </li>
             </ul>
