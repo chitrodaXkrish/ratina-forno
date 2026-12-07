@@ -94,6 +94,7 @@ function AppLayout() {
     let minimumTimer = 0
     let exitTimer = 0
     let removeImageListeners = () => undefined
+    let removeVideoListeners = () => undefined
     const heroImage = document.querySelector<HTMLImageElement>('main img[fetchpriority="high"]')
     const imageReady = heroImage
       ? new Promise<void>((resolve) => {
@@ -117,12 +118,36 @@ function AppLayout() {
           }
         })
       : Promise.resolve()
+    const loaderVideo = loader.querySelector<HTMLVideoElement>('video')
+    const videoReady = loaderVideo
+      ? new Promise<void>((resolve) => {
+          let settled = false
+          const finish = () => {
+            if (settled) return
+            settled = true
+            loaderVideo.removeEventListener('ended', finish)
+            loaderVideo.removeEventListener('error', finish)
+            removeVideoListeners = () => undefined
+            resolve()
+          }
+          if (loaderVideo.ended || loaderVideo.error) finish()
+          else {
+            loaderVideo.addEventListener('ended', finish, { once: true })
+            loaderVideo.addEventListener('error', finish, { once: true })
+            removeVideoListeners = () => {
+              loaderVideo.removeEventListener('ended', finish)
+              loaderVideo.removeEventListener('error', finish)
+            }
+            void loaderVideo.play().catch(finish)
+          }
+        })
+      : Promise.resolve()
     const minimumShowTime = new Promise<void>((resolve) => {
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      minimumTimer = window.setTimeout(resolve, reducedMotion ? 100 : 1380)
+      minimumTimer = window.setTimeout(resolve, reducedMotion ? 100 : 300)
     })
 
-    void Promise.all([imageReady, minimumShowTime]).then(() => {
+    void Promise.all([imageReady, videoReady, minimumShowTime]).then(() => {
       if (cancelled) return
       loader.classList.add('is-ready', 'is-exiting')
       document.body.classList.remove('boot-loading')
@@ -134,6 +159,7 @@ function AppLayout() {
       window.clearTimeout(minimumTimer)
       window.clearTimeout(exitTimer)
       removeImageListeners()
+      removeVideoListeners()
     }
   }, [])
 

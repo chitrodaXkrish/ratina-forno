@@ -28,47 +28,17 @@
       html.boot-loading, body.boot-loading { overflow: hidden; }
       #site-loader { position: fixed; z-index: 9999; inset: 0; display: grid; place-items: center; background: #1D5BA8; color: #fff; opacity: 1; transition: opacity .38s ease; }
       #site-loader.is-exiting { opacity: 0; pointer-events: none; }
-      .site-loader-content { display: flex; width: min(84vw, 250px); flex-direction: column; align-items: center; gap: 21px; }
-      .site-loader-ingredients { display: block; width: min(58vw, 210px); height: auto; overflow: visible; }
-      .site-loader-layer { opacity: 0; transform: translateY(-9px); transform-box: fill-box; transform-origin: center; animation: loader-ingredient-in .34s cubic-bezier(.2,.75,.25,1) var(--layer-delay) forwards; }
-      .site-loader-progress { width: min(190px, 62vw); height: 3px; overflow: hidden; background: #ffffff55; }
-      .site-loader-progress span { display: block; width: 100%; height: 100%; background: #fff; transform: scaleX(0); transform-origin: left; animation: loader-progress 1.32s cubic-bezier(.16,.7,.24,1) forwards; }
-      #site-loader.is-ready .site-loader-progress span { transform: scaleX(1); transition: transform .18s ease-out; }
-      .site-loader-label { margin: 0; color: #fff; font: 700 9px/1.4 system-ui, sans-serif; letter-spacing: .22em; text-align: center; }
-      @keyframes loader-ingredient-in { to { opacity: 1; transform: translateY(0); } }
-      @keyframes loader-progress { 0% { transform: scaleX(0); } 80% { transform: scaleX(.82); } 100% { transform: scaleX(.82); } }
-      @media (prefers-reduced-motion: reduce) { .site-loader-layer { opacity: 1; transform: none; animation: none; } .site-loader-progress span { transform: scaleX(1); animation: none; } #site-loader { transition: none; } }
+      .site-loader-content { display: grid; width: 100%; height: 100%; place-items: center; }
+      .site-loader-video { display: block; width: min(84vw, 640px); max-height: 78vh; height: auto; object-fit: contain; }
+      @media (prefers-reduced-motion: reduce) { #site-loader { transition: none; } }
     </style>
   </head>
   <body class="boot-loading">
     <div id="site-loader" role="status" aria-label="Preparing your pizza">
       <div class="site-loader-content">
-        <svg class="site-loader-ingredients" viewBox="0 0 260 230" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <g class="site-loader-layer" style="--layer-delay:.05s" stroke="white" stroke-width="4" stroke-linecap="round">
-            <path d="M79 28c22-12 42 11 65 0s39-9 59 3" />
-            <path d="M98 39c20-7 34 8 53 2" opacity=".72" />
-          </g>
-          <g class="site-loader-layer" style="--layer-delay:.27s" fill="white">
-            <path d="M121 67c-28-25-51-18-58-4 20 16 40 18 58 4Z" />
-            <path d="M126 67c11-35 34-39 47-30-7 22-21 34-47 30Z" />
-            <path d="M127 69c15 2 27 14 24 29-19 1-31-10-24-29Z" opacity=".76" />
-          </g>
-          <g class="site-loader-layer" style="--layer-delay:.49s" fill="white">
-            <path d="m92 104 15-8 16 5 2 13-15 9-17-7-1-12Z" />
-            <path d="m130 106 12-10 17 4 4 13-15 10-16-5-2-12Z" opacity=".82" />
-            <path d="m166 102 15-7 15 8-1 13-17 8-14-8 2-14Z" opacity=".9" />
-          </g>
-          <g class="site-loader-layer" style="--layer-delay:.71s" fill="white">
-            <ellipse cx="130" cy="151" rx="65" ry="19" />
-            <path d="M65 151c7 14 30 23 65 23s58-9 65-23l-5 12c-7 13-29 20-60 20s-53-7-60-20l-5-12Z" opacity=".72" />
-          </g>
-          <g class="site-loader-layer" style="--layer-delay:.93s" fill="white">
-            <path d="M61 193c6-21 33-35 69-35s63 14 69 35c-7 15-32 23-69 23s-62-8-69-23Z" />
-            <path d="M73 192c10-10 31-16 57-16s47 6 57 16c-13 8-33 12-57 12s-44-4-57-12Z" fill="#1D5BA8" opacity=".2" />
-          </g>
-        </svg>
-        <div class="site-loader-progress" aria-hidden="true"><span></span></div>
-        <p class="site-loader-label">PREPARING YOUR PIZZA</p>
+        <video class="site-loader-video" autoplay muted playsinline preload="auto" aria-label="Ratina Forno logo animation">
+          <source src="/Ratina_Forno_logo_animation_reveal_72735f18.mp4" type="video/mp4" />
+        </video>
       </div>
     </div>
     <div id="root"></div>
