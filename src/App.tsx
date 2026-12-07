@@ -509,7 +509,7 @@ function ContactPage() {
               </div>
               <div className="flex items-start gap-3">
                 <Phone size={18} className="mt-1 text-fornoBlue" />
-                <a href="tel:+919136927636">+919136927636</a>
+                <a href="tel:+919136927636">+91 9136927636</a>
               </div>
               <div className="flex items-start gap-3">
                 <Mail size={18} className="mt-1 text-fornoBlue" />
