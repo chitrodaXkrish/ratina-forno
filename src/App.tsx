@@ -93,7 +93,6 @@ function AppLayout() {
     let cancelled = false
     let minimumTimer = 0
     let exitTimer = 0
-    let fallbackTimer = 0
     let removeImageListeners = () => undefined
     let removeVideoListeners = () => undefined
     const heroImage = document.querySelector<HTMLImageElement>('main img[fetchpriority="high"]')
@@ -148,14 +147,8 @@ function AppLayout() {
       minimumTimer = window.setTimeout(resolve, reducedMotion ? 100 : 300)
     })
 
-    const ready = Promise.all([imageReady, videoReady, minimumShowTime])
-    const failsafe = new Promise<void>((resolve) => {
-      fallbackTimer = window.setTimeout(resolve, 2500)
-    })
-
-    void Promise.race([ready, failsafe]).then(() => {
+    void Promise.all([imageReady, videoReady, minimumShowTime]).then(() => {
       if (cancelled) return
-      window.clearTimeout(fallbackTimer)
       loader.classList.add('is-ready', 'is-exiting')
       document.body.classList.remove('boot-loading')
       exitTimer = window.setTimeout(() => loader.remove(), 420)
@@ -165,7 +158,6 @@ function AppLayout() {
       cancelled = true
       window.clearTimeout(minimumTimer)
       window.clearTimeout(exitTimer)
-      window.clearTimeout(fallbackTimer)
       removeImageListeners()
       removeVideoListeners()
     }
