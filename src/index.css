@@ -728,7 +728,7 @@ footer>div:last-child { border-color:#1D5BA833; }
 .contact-page .contact-intro p { color:#1D5BA8; }
 .contact-page .contact-intro h1 { max-width:1000px; margin-top:15px; color:#1D5BA8; font:900 clamp(52px,8vw,112px)/.86 'Anton','Barlow Condensed',sans-serif; letter-spacing:-.045em; }
 .contact-page .contact-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:start; gap:clamp(22px,3vw,44px); }
-.contact-page>.contact-layout>.contact-details-reveal,.contact-page>.contact-layout>.contact-form-reveal { min-width:0; margin:0; padding:0; }
+.contact-page>.contact-layout>.contact-details-reveal:first-child,.contact-page>.contact-layout>.contact-form-reveal:last-child { position:static; min-width:0; width:auto; margin:0; padding:0; align-self:start; }
 .contact-page .contact-card.contact-card { display:flex; flex-direction:column; gap:24px; padding:clamp(22px,3vw,40px); border-radius:26px; background:#191919; color:#F9F5EC; }
 .contact-page .contact-card-heading h2 { margin-top:12px; font-size:clamp(30px,3vw,42px); }
 .contact-page .contact-facts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:17px 22px; color:#F9F5ECd1; font-size:14px; line-height:1.5; }
